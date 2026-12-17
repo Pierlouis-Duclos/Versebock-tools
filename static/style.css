@@ -1,0 +1,46 @@
+.global {
+    background: url('../img/site.jpg');
+    /*https://www.versebock.com/img/site.jpg*/
+    /* cette image ne m'appartient aucunement, elle provient du site de versebock.com, sa propriété lui revient*/
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 1000px;
+    margin: 0 auto;
+    padding: 0;
+    position: relative;
+    text-align: left;
+    width: 1030px;
+}
+
+.contenu {
+    position: relative;
+    left: 128px;
+    top: 128px;
+    width: 763px;
+    overflow: auto;
+    height: 744px;
+    margin: 0;
+}
+
+.menu {
+    width: 130px;
+    top: 175px;
+    left: -10px;
+    position: absolute;
+    text-align: center;
+    background-color: rgb(255, 255, 255, 0.5);
+}
+
+.menuItem {
+    color: #789B51;
+    font-style: italic;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    display: block;
+    margin: 10px;
+}
+
+.menuItem:hover {
+    color: black;
+}
