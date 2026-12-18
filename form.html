@@ -3,6 +3,11 @@
 
 <head>
     <link rel="stylesheet" type="text/css" href="static/style.css">
+    <script>
+        //Constantes utilisées dans la fiche d'inscription
+        let prix = "75,00";
+        numeroChapitre = 40;
+    </script>
     <style>
         form {
             padding: 10px 10px 10px 10px;
@@ -45,7 +50,7 @@
                     </div>
                     <div class="enLigne">
                         <label for="race">Race : </label>
-                        <select id="race" name="race" onchange="changerRace()">
+                        <select id="race" name="race" onchange="changerRace()" required>
                             <option id="raceVide" value="" selected></option>
                             <option id="elfe" value="Elfe">Elfe</option>
                             <option id="drow" value="Drow">Elfe noir (drow)</option>
@@ -91,7 +96,7 @@
                 <div class="block">
                     <div class="enLigne">
                         <label for="alignement">Alignement : </label>
-                        <select id="alignement" name="alignement" onchange="changerAlignement()">
+                        <select id="alignement" name="alignement" onchange="changerAlignement()" required>
                             <option id="alignementVide" selected></option>
                             <option id="lb" value="Loyal-Bon">Loyal-Bon</option>
                             <option id="ln" value="Loyal-Neutre">Loyal-Neutre</option>
@@ -121,7 +126,7 @@
                     <textarea id="background" name="background"></textarea>
                 </div>
 
-                <input type="submit" id="submit">
+                <input type="submit" id="submit" value="T&eacute;l&eacute;charger la fiche d'inscription">
             </form>
         </div>
     </div>
@@ -534,7 +539,6 @@
      * Ces éléments sont: classe, niveau, nbPv et ptsMana/ptsVertu/rien 
      */
     function chargerParamsURL() {
-        let j = document.getElementById("truite");
         const queryString = window.location.search;
         urlParams = new URLSearchParams(queryString);
         //j.innerHTML = urlParams.getAll("competence")[0];
@@ -554,7 +558,7 @@
             console.log(urlParams.get(element).split(",")[1]);
         }*/
         let classe = urlParams.get("classe");
-        classe = classe.replace("HommeDuPeuple", "homme du peuple ").replace("Entrepreneur", "entrepreneur")
+        classe = classe.replace("HommeDuPeuple", "Homme du peuple ").replace("Entrepreneur", "entrepreneur")
             .replace("Forgeron", "forgeron").replace("Soigneur", "soigneur").replace("Necromancien", "N\u{00E9}cromancien")
             .replace("Pretre", "Pr\u{00EA}tre");
         document.getElementById("classe").value = classe;
@@ -584,7 +588,6 @@
     }
 
     function telechargerFiche() {
-        let x = document.getElementById("truite");
         //document.getElementById("form").elements.namedItem("nomJoueur").value;
         let elementsForm = document.getElementById("form").elements;
         let form = document.getElementById("form");
@@ -593,7 +596,7 @@
 
         let texte = "{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Times New Roman;\\f1 Arial Black;}}{\\colortbl{\\red0\\green0\\blue0;\\red255\\green255\\blue255}}\\lang1036" +
             "\n{\\pard\\qc\\b\\f0\\ul" +
-            "\nFiche de personnage pour le Chapitre   " +
+            "\nFiche de personnage pour le Chapitre {" + numeroChapitre + "}" +
             "\n\\par}\n{\\pard\\ql\\f0\\sb300" +
             "\n{\\b\\ul Nom du joueur :} {" + elementsForm[0].value + "}" +
             "\n\\par" +
@@ -714,7 +717,7 @@
             "Paiement\n" +
             "\\par}\n" +
             "{\\pard\\f0\\qc\\fs18\n" +
-            "\\line Le prix de l'activit\u{00E9} : {\\b\\ul {prix}$}\\line\n" +
+            "\\line Le prix de l'activit\u{00E9} : {\\b\\ul {" + prix + "}$}\\line\n" +
             "\\par}\n" +
             "\n" +
             "{\\pard\\qc\\f0\\fs18\\highlight0\n" +
