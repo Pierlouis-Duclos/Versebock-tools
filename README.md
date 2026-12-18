@@ -11,6 +11,7 @@ _Une image fort utile pour planifier ses déplacements pour l'ADF sans avoir à 
 
 **Grille de montée de niveau interractive**
 _Cet outil permet de simplifier le passage à un niveau supérieur d'un personnage et facilite aussi la création d'un nouveau personnage en calculant automatiquement la quantité de points restants en fonction du niveau du personnage et des compétences sélectionnées._
+  _Cet outil permet aussi de générer automatiquement la fiche d'inscription avec toutes les informations issues de la grille de montée de niveau interractive_
 
 **Meilleure Magie**
 _Cet outil permet de visualiser les différents sorts auquels une classe à accès à chaque niveau ET de connaître l'effet de ces sorts. Pour avoir plus d'informations sur un sort, vous n'avez qu'à cliquer dessus_
